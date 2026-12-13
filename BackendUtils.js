@@ -41,7 +41,7 @@ async function syncBattlePass(user) {
 
 class Database {
   constructor() {
-this.mongoUri = process.env.MONGO_URI;
+this.mongoUri = process.env.MONGODB_URI;
     this.dbName = "StumbleShadow";
     this.client = null;
     this.db = null;
