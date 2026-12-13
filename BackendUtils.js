@@ -941,8 +941,6 @@ return res.status(200).json({
   }
 
   static async getConfig(req, res) {
-
-  static async getConfig(req, res) {
     try {
       const config = {
         _SharedVersion: 2,
