@@ -919,18 +919,28 @@ const featureFlags = [
         'TournamentsX',
         'TournamentsXMeta'
       ]
-      Console.log("Login", "User Logged: " + user.username);
-      return res.status(200).json({
-        User: user,
-        PhotonJwt: photonJwt,
-        featureFlags: featureFlags
-      });
+  Console.log("Login", "User Logged: " + user.username);
+
+return res.status(200).json({
+  username: user.username,
+  country: user.country,
+  trophys: user.skillRating ?? 0,
+  crowns: user.crowns ?? 0,
+  id: user.id,
+  experience: user.experience ?? 0,
+  gems: user.balances?.find(x => x.name === "gems")?.amount ?? 0,
+  coins: user.balances?.find(x => x.name === "coins")?.amount ?? 0,
+  PhotonJwt: photonJwt,
+  featureFlags: featureFlags
+});
 
     } catch (err) {
       Console.error('Login', 'Error:', err);
       return res.status(500).json({ error: 'internal server error' });
     }
   }
+
+  static async getConfig(req, res) {
 
   static async getConfig(req, res) {
     try {
